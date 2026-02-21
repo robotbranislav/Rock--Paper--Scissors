@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCK-PAPER-SCISSORS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="arcade-cabinet">
+        <div class="screen-container">
+            <div class="scanlines"></div>
+
+            <div id="game-card">
+                <h1 class="neon-text">Rock - Paper - Scissors</h1>
+                <p>YOU vs CPU </p>
+
+                <div id="start-screen">
+                    <button id="start-btn" class="arcade-btn green">INSERT COIN</button>
+                </div>
+
+                <div id="play-area" style="display: none;">
+                    <h2 class="cyan-text">CHOOSE YOUR WEAPON:</h2>
+                    <div class="button-group">
+                        <button class="choice-btn" id="rock">🪨</button>
+                        <button class="choice-btn" id="paper">📄</button>
+                        <button class="choice-btn" id="scissors">✂️</button>
+                    </div>
+                    <p id="message">READY PLAYER ONE</p>
+                    <h3 id="score">YOU: 0 | CPU: 0</h3>
+                </div>
+
+                <div id="end-screen" style="display: none;">
+                    <h2 id="final-result" class="neon-text pink">GAME OVER</h2>
+                    <div class="button-group">
+                        <button id="play-again-btn" class="arcade-btn blue">RETRY</button>
+                        <button id="quit-btn" class="arcade-btn red">QUIT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

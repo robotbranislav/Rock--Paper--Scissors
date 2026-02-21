@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    background-color: #0d0221;
+    background-image: radial-gradient(circle, #240b36 0%, #0d0221 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+}
+
+#game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+#arcade-cabinet {
+    border: 10px solid #222;
+    border-radius: 20px;
+    padding: 10px;
+    background: #111;
+    box-shadow: 0 0 50px #ff00ff55, 0 20px 0 #000;
+    color: white;
+}
+
+
+.screen-container {
+    position: relative;
+    background-color: #1a1a1a;
+    border: 4px solid #333;
+    padding: 40px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.neon-text {
+    color: #ff00ff;
+    text-shadow: 3px 3px 0px #00ffff, 0 0 10px #ff00ff;
+    font-size: 1.5rem;
+}
+
+.cyan-text {
+    color: #00ffff;
+    font-size: 0.8rem;
+}
+
+
+.arcade-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Press Start 2P', cursive;
+    padding: 15px 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 6px 0 #000;
+    transition: all 0.1s;
+}
+
+.arcade-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #000;
+}
+
+.green {
+    background: #39ff14;
+    color: #000;
+}
+
+.blue {
+    background: #00ffff;
+    color: #000;
+}
+
+.red {
+    background: #ff003c;
+    color: #fff;
+}
+
+.choice-btn {
+    background: #222;
+    border: 3px solid #fff;
+    font-size: 2rem;
+    padding: 15px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #ff00ff;
+}
+
+.choice-btn:hover {
+    background: #333;
+    border-color: #00ffff;
+}
+
+#message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #39ff14;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    min-height: 50px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+@keyframes flicker {
+
+    0%,
+    19.999%,
+    22%,
+    62.999%,
+    64%,
+    64.999%,
+    70%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    21.999%,
+    63%,
+    63.999%,
+    65%,
+    69.999% {
+        opacity: 0.4;
+    }
+}
+
+.neon-text {
+    animation: flicker 3s infinite;
+}
+
+@media screen and (max-width: 600px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        padding: 20px 0;
+    }
+
+    #arcade-cabinet {
+        width: 92%;
+        border-width: 6px;
+        padding: 5px;
+    }
+
+    .screen-container {
+        padding: 20px 10px;
+    }
+
+    .neon-text {
+        font-size: 1.1rem;
+    }
+
+    .choice-btn {
+        font-size: 1.2rem;
+        padding: 10px;
+        margin: 5px;
+    }
+
+    .arcade-btn {
+        padding: 10px 15px;
+        font-size: 0.7rem;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #message {
+        font-size: 0.6rem;
+    }
+}
